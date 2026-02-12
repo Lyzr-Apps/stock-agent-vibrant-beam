@@ -1,0 +1,76 @@
+{
+  "workflow_created": true,
+  "agents": {
+    "financial_metrics_agent": {
+      "agent_id": "698e13be43d49bda6d7c0361",
+      "name": "Financial Metrics Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-reasoning-pro",
+      "response_schema_file": "response_schemas/financial_metrics_agent_response.json"
+    },
+    "growth_analysis_agent": {
+      "agent_id": "698e13d85e117eaa3ae4ccdd",
+      "name": "Growth Analysis Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-reasoning-pro",
+      "response_schema_file": "response_schemas/growth_analysis_agent_response.json"
+    },
+    "industry_management_agent": {
+      "agent_id": "698e13f438381d485af47b27",
+      "name": "Industry & Management Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-reasoning-pro",
+      "response_schema_file": "response_schemas/industry_management_agent_response.json"
+    },
+    "dividend_analysis_agent": {
+      "agent_id": "698e1412b7f596d9c48de349",
+      "name": "Dividend Analysis Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-reasoning-pro",
+      "response_schema_file": "response_schemas/dividend_analysis_agent_response.json"
+    },
+    "stock_analysis_coordinator": {
+      "agent_id": "698e143a64e8fd01230bdb60",
+      "name": "Stock Analysis Coordinator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "698e13be43d49bda6d7c0361",
+        "698e13d85e117eaa3ae4ccdd",
+        "698e13f438381d485af47b27",
+        "698e1412b7f596d9c48de349"
+      ],
+      "response_schema_file": "response_schemas/stock_analysis_coordinator_response.json"
+    },
+    "daily_report_agent": {
+      "agent_id": "698e146943d49bda6d7c0365",
+      "name": "Daily Report Agent",
+      "type": "independent_scheduled",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "tools": ["gmail"],
+      "schedule_id": "698e1470ebe6fd87d1dcc1c8",
+      "response_schema_file": "response_schemas/daily_report_agent_response.json"
+    }
+  },
+  "schedules": [
+    {
+      "schedule_id": "698e1470ebe6fd87d1dcc1c8",
+      "agent_id": "698e146943d49bda6d7c0365",
+      "agent_name": "Daily Report Agent",
+      "cron_expression": "0 8 * * *",
+      "timezone": "America/New_York",
+      "description": "Daily at 8:00 AM Eastern Time",
+      "next_run": "2026-02-13T08:00:00-05:00",
+      "is_active": true
+    }
+  ],
+  "workflow_pattern": "manager-subagent + independent_scheduled",
+  "total_agents": 6,
+  "creation_date": "2026-02-12T17:57:04Z"
+}

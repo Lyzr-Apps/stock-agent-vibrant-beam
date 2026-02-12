@@ -1,0 +1,62 @@
+{
+  "agent_name": "Daily Report Agent",
+  "agent_id": "698e146943d49bda6d7c0365",
+  "description": "Compiles top stock recommendations from recent analyses, formats comprehensive daily investment brief, and sends personalized email every morning",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "report_date": "string",
+      "email_subject": "string",
+      "email_body": "string",
+      "recipient_email": "string",
+      "top_recommendations": [
+        {
+          "stock_ticker": "string",
+          "stock_name": "string",
+          "recommendation": "string",
+          "confidence_score": "number",
+          "key_reason": "string"
+        }
+      ],
+      "market_summary": "string",
+      "watch_list": [
+        "string"
+      ],
+      "risk_alerts": [
+        "string"
+      ],
+      "stocks_analyzed_count": "number",
+      "email_sent_status": "string",
+      "send_timestamp": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "report_date": "sample string",
+      "email_subject": "sample string",
+      "email_body": "sample string",
+      "recipient_email": "sample string",
+      "top_recommendations": [
+        {
+          "stock_ticker": "sample string",
+          "stock_name": "sample string",
+          "recommendation": "sample string",
+          "confidence_score": 0,
+          "key_reason": "sample string"
+        }
+      ],
+      "market_summary": "sample string",
+      "watch_list": [
+        "sample string"
+      ],
+      "risk_alerts": [
+        "sample string"
+      ],
+      "stocks_analyzed_count": 0,
+      "email_sent_status": "sample string",
+      "send_timestamp": "sample string"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "agent_name": "Stock Analysis Coordinator",
+  "agent_id": "698e143a64e8fd01230bdb60",
+  "description": "Coordinates sub-agents to gather comprehensive fundamental data, synthesizes findings into actionable buy/hold/avoid recommendations with confidence scores",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "stock_ticker": "string",
+      "stock_name": "string",
+      "analysis_date": "string",
+      "overall_recommendation": "string",
+      "confidence_score": "number",
+      "overall_score": "number",
+      "target_price_range": "string",
+      "investment_horizon": "string",
+      "key_insights": [
+        "string"
+      ],
+      "financial_health": {
+        "summary": "string",
+        "score": "number",
+        "key_ratios": {
+          "pe_ratio": "number",
+          "pb_ratio": "number",
+          "debt_to_equity": "number",
+          "roe": "number",
+          "current_ratio": "number"
+        },
+        "cash_flow_assessment": "string",
+        "strengths": [
+          "string"
+        ],
+        "weaknesses": [
+          "string"
+        ]
+      },
+      "growth_outlook": {
+        "summary": "string",
+        "score": "number",
+        "revenue_growth_3yr": "number",
+        "earnings_growth_3yr": "number",
+        "growth_stage": "string",
+        "sustainability": "string",
+        "margin_trends": "string",
+        "growth_drivers": [
+          "string"
+        ],
+        "growth_risks": [
+          "string"
+        ]
+      },
+      "industry_position": {
+        "summary": "string",
+        "score": "number",
+        "competitive_ranking": "string",
+        "market_share_trend": "string",
+        "management_quality": "string",
+        "competitive_advantages": [
+          "string"
+        ],
+        "competitive_threats": [
+          "string"
+        ]
+      },
+      "dividend_profile": {
+        "summary": "string",
+        "score": "number",
+        "yield": "number",
+        "payout_ratio": "number",
+        "growth_history": "string",
+        "sustainability": "string",
+        "income_suitability": "string"
+      },
+      "risk_assessment": {
+        "overall_risk": "string",
+        "financial_risk": "string",
+        "business_risk": "string",
+        "market_risk": "string",
+        "key_risks": [
+          "string"
+        ]
+      },
+      "investment_thesis": "string",
+      "comparable_stocks": [
+        "string"
+      ],
+      "analyst_consensus": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "stock_ticker": "sample string",
+      "stock_name": "sample string",
+      "analysis_date": "sample string",
+      "overall_recommendation": "sample string",
+      "confidence_score": 0,
+      "overall_score": 0,
+      "target_price_range": "sample string",
+      "investment_horizon": "sample string",
+      "key_insights": [
+        "sample string"
+      ],
+      "financial_health": {
+        "summary": "sample string",
+        "score": 0,
+        "key_ratios": {
+          "pe_ratio": 0,
+          "pb_ratio": 0,
+          "debt_to_equity": 0,
+          "roe": 0,
+          "current_ratio": 0
+        },
+        "cash_flow_assessment": "sample string",
+        "strengths": [
+          "sample string"
+        ],
+        "weaknesses": [
+          "sample string"
+        ]
+      },
+      "growth_outlook": {
+        "summary": "sample string",
+        "score": 0,
+        "revenue_growth_3yr": 0,
+        "earnings_growth_3yr": 0,
+        "growth_stage": "sample string",
+        "sustainability": "sample string",
+        "margin_trends": "sample string",
+        "growth_drivers": [
+          "sample string"
+        ],
+        "growth_risks": [
+          "sample string"
+        ]
+      },
+      "industry_position": {
+        "summary": "sample string",
+        "score": 0,
+        "competitive_ranking": "sample string",
+        "market_share_trend": "sample string",
+        "management_quality": "sample string",
+        "competitive_advantages": [
+          "sample string"
+        ],
+        "competitive_threats": [
+          "sample string"
+        ]
+      },
+      "dividend_profile": {
+        "summary": "sample string",
+        "score": 0,
+        "yield": 0,
+        "payout_ratio": 0,
+        "growth_history": "sample string",
+        "sustainability": "sample string",
+        "income_suitability": "sample string"
+      },
+      "risk_assessment": {
+        "overall_risk": "sample string",
+        "financial_risk": "sample string",
+        "business_risk": "sample string",
+        "market_risk": "sample string",
+        "key_risks": [
+          "sample string"
+        ]
+      },
+      "investment_thesis": "sample string",
+      "comparable_stocks": [
+        "sample string"
+      ],
+      "analyst_consensus": "sample string"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "agent_name": "Dividend Analysis Agent",
+  "agent_id": "698e1412b7f596d9c48de349",
+  "description": "Analyzes dividend yield, payout ratio, dividend growth history, and sustainability based on cash flow coverage",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "stock_ticker": "string",
+      "analysis_date": "string",
+      "current_metrics": {
+        "dividend_yield": "number",
+        "dividend_per_share": "number",
+        "payout_ratio": "number",
+        "frequency": "string",
+        "vs_industry_yield": "string",
+        "vs_treasury_rate": "string",
+        "current_score": "number"
+      },
+      "growth_history": {
+        "dividend_1yr_growth": "number",
+        "dividend_3yr_cagr": "number",
+        "dividend_5yr_cagr": "number",
+        "dividend_10yr_cagr": "number",
+        "consecutive_increases": "number",
+        "aristocrat_status": "boolean",
+        "cut_history": "string",
+        "growth_score": "number"
+      },
+      "sustainability": {
+        "fcf_coverage_ratio": "number",
+        "earnings_payout_ratio": "number",
+        "debt_impact": "string",
+        "cyclicality_risk": "string",
+        "management_commitment": "string",
+        "sustainability_score": "number"
+      },
+      "future_outlook": {
+        "projected_growth_rate": "number",
+        "increase_likelihood": "string",
+        "cut_risk": "string",
+        "buyback_activity": "string",
+        "total_return_potential": "string",
+        "outlook_score": "number"
+      },
+      "overall_dividend_score": "number",
+      "investor_suitability": "string",
+      "key_highlights": [
+        "string"
+      ],
+      "concerns": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "stock_ticker": "sample string",
+      "analysis_date": "sample string",
+      "current_metrics": {
+        "dividend_yield": 0,
+        "dividend_per_share": 0,
+        "payout_ratio": 0,
+        "frequency": "sample string",
+        "vs_industry_yield": "sample string",
+        "vs_treasury_rate": "sample string",
+        "current_score": 0
+      },
+      "growth_history": {
+        "dividend_1yr_growth": 0,
+        "dividend_3yr_cagr": 0,
+        "dividend_5yr_cagr": 0,
+        "dividend_10yr_cagr": 0,
+        "consecutive_increases": 0,
+        "aristocrat_status": false,
+        "cut_history": "sample string",
+        "growth_score": 0
+      },
+      "sustainability": {
+        "fcf_coverage_ratio": 0,
+        "earnings_payout_ratio": 0,
+        "debt_impact": "sample string",
+        "cyclicality_risk": "sample string",
+        "management_commitment": "sample string",
+        "sustainability_score": 0
+      },
+      "future_outlook": {
+        "projected_growth_rate": 0,
+        "increase_likelihood": "sample string",
+        "cut_risk": "sample string",
+        "buyback_activity": "sample string",
+        "total_return_potential": "sample string",
+        "outlook_score": 0
+      },
+      "overall_dividend_score": 0,
+      "investor_suitability": "sample string",
+      "key_highlights": [
+        "sample string"
+      ],
+      "concerns": [
+        "sample string"
+      ]
+    }
+  }
+}

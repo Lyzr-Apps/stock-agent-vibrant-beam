@@ -1,0 +1,106 @@
+{
+  "agent_name": "Growth Analysis Agent",
+  "agent_id": "698e13d85e117eaa3ae4ccdd",
+  "description": "Evaluates revenue growth, earnings growth, margin expansion trends, and projects future growth sustainability",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "stock_ticker": "string",
+      "analysis_date": "string",
+      "revenue_growth": {
+        "revenue_1yr_growth": "number",
+        "revenue_3yr_cagr": "number",
+        "revenue_5yr_cagr": "number",
+        "quarterly_trend": "string",
+        "vs_industry_average": "string",
+        "revenue_score": "number"
+      },
+      "earnings_growth": {
+        "eps_1yr_growth": "number",
+        "eps_3yr_cagr": "number",
+        "eps_5yr_cagr": "number",
+        "consecutive_positive_quarters": "number",
+        "earnings_quality": "string",
+        "earnings_score": "number"
+      },
+      "margin_trends": {
+        "gross_margin_trend": "string",
+        "operating_margin_trend": "string",
+        "net_margin_trend": "string",
+        "operating_leverage": "string",
+        "margin_score": "number"
+      },
+      "sustainability_assessment": {
+        "addressable_market_size": "string",
+        "market_penetration": "string",
+        "innovation_pipeline": "string",
+        "competitive_moat": "string",
+        "geographic_expansion": "string",
+        "sustainability_score": "number"
+      },
+      "overall_growth_score": "number",
+      "growth_stage": "string",
+      "key_growth_drivers": [
+        "string"
+      ],
+      "growth_risks": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "stock_ticker": "sample string",
+      "analysis_date": "sample string",
+      "revenue_growth": {
+        "revenue_1yr_growth": 0,
+        "revenue_3yr_cagr": 0,
+        "revenue_5yr_cagr": 0,
+        "quarterly_trend": "sample string",
+        "vs_industry_average": "sample string",
+        "revenue_score": 0
+      },
+      "earnings_growth": {
+        "eps_1yr_growth": 0,
+        "eps_3yr_cagr": 0,
+        "eps_5yr_cagr": 0,
+        "consecutive_positive_quarters": 0,
+        "earnings_quality": "sample string",
+        "earnings_score": 0
+      },
+      "margin_trends": {
+        "gross_margin_trend": "sample string",
+        "operating_margin_trend": "sample string",
+        "net_margin_trend": "sample string",
+        "operating_leverage": "sample string",
+        "margin_score": 0
+      },
+      "sustainability_assessment": {
+        "addressable_market_size": "sample string",
+        "market_penetration": "sample string",
+        "innovation_pipeline": "sample string",
+        "competitive_moat": "sample string",
+        "geographic_expansion": "sample string",
+        "sustainability_score": 0
+      },
+      "overall_growth_score": 0,
+      "growth_stage": "sample string",
+      "key_growth_drivers": [
+        "sample string"
+      ],
+      "growth_risks": [
+        "sample string"
+      ]
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

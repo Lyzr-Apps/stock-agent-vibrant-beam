@@ -1,0 +1,108 @@
+{
+  "agent_name": "Industry & Management Agent",
+  "agent_id": "698e13f438381d485af47b27",
+  "description": "Performs competitive positioning analysis, market share trends, and assesses management track record, insider ownership, and corporate governance",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "stock_ticker": "string",
+      "analysis_date": "string",
+      "competitive_position": {
+        "market_share": "number",
+        "market_share_trend": "string",
+        "industry_rank": "string",
+        "competitive_advantages": [
+          "string"
+        ],
+        "competitive_threats": [
+          "string"
+        ],
+        "pricing_power": "string",
+        "competitive_score": "number"
+      },
+      "industry_analysis": {
+        "industry_growth_rate": "number",
+        "industry_stage": "string",
+        "regulatory_risk": "string",
+        "disruption_risk": "string",
+        "cyclicality": "string",
+        "industry_score": "number"
+      },
+      "management_assessment": {
+        "leadership_quality": "string",
+        "track_record": "string",
+        "capital_allocation_quality": "string",
+        "strategic_execution": "string",
+        "transparency": "string",
+        "management_score": "number"
+      },
+      "governance_profile": {
+        "insider_ownership_pct": "number",
+        "insider_buying_trend": "string",
+        "board_independence": "string",
+        "shareholder_rights": "string",
+        "compensation_alignment": "string",
+        "governance_score": "number"
+      },
+      "overall_score": "number",
+      "key_strengths": [
+        "string"
+      ],
+      "key_concerns": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "stock_ticker": "sample string",
+      "analysis_date": "sample string",
+      "competitive_position": {
+        "market_share": 0,
+        "market_share_trend": "sample string",
+        "industry_rank": "sample string",
+        "competitive_advantages": [
+          "sample string"
+        ],
+        "competitive_threats": [
+          "sample string"
+        ],
+        "pricing_power": "sample string",
+        "competitive_score": 0
+      },
+      "industry_analysis": {
+        "industry_growth_rate": 0,
+        "industry_stage": "sample string",
+        "regulatory_risk": "sample string",
+        "disruption_risk": "sample string",
+        "cyclicality": "sample string",
+        "industry_score": 0
+      },
+      "management_assessment": {
+        "leadership_quality": "sample string",
+        "track_record": "sample string",
+        "capital_allocation_quality": "sample string",
+        "strategic_execution": "sample string",
+        "transparency": "sample string",
+        "management_score": 0
+      },
+      "governance_profile": {
+        "insider_ownership_pct": 0,
+        "insider_buying_trend": "sample string",
+        "board_independence": "sample string",
+        "shareholder_rights": "sample string",
+        "compensation_alignment": "sample string",
+        "governance_score": 0
+      },
+      "overall_score": 0,
+      "key_strengths": [
+        "sample string"
+      ],
+      "key_concerns": [
+        "sample string"
+      ]
+    }
+  }
+}
