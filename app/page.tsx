@@ -34,7 +34,7 @@ import {
   FaStar,
   FaClock
 } from 'react-icons/fa'
-import { getScheduleStatus, pauseSchedule, resumeSchedule, getRunHistory, runScheduleNow, cronToHuman } from '@/lib/scheduler'
+import { getSchedule, pauseSchedule, resumeSchedule, getScheduleLogs, triggerScheduleNow, cronToHuman, Schedule, ExecutionLog } from '@/lib/scheduler'
 
 const THEME_VARS = {
   '--background': '35 29% 95%',
@@ -139,22 +139,7 @@ interface WatchlistItem {
   addedDate: string
 }
 
-interface ScheduleStatus {
-  schedule_id: string
-  agent_id: string
-  status: string
-  cron_expression: string
-  next_run_at: string
-  timezone: string
-}
-
-interface RunHistoryItem {
-  run_id: string
-  scheduled_time: string
-  execution_time: string
-  status: string
-  error_message?: string
-}
+// Using Schedule and ExecutionLog types from @/lib/scheduler
 
 function renderMarkdown(text: string) {
   if (!text) return null
@@ -283,8 +268,8 @@ export default function Home() {
   const [currentAnalysis, setCurrentAnalysis] = useState<StockAnalysis | null>(null)
   const [watchlist, setWatchlist] = useState<WatchlistItem[]>([])
   const [recentAnalyses, setRecentAnalyses] = useState<WatchlistItem[]>([])
-  const [scheduleStatus, setScheduleStatus] = useState<ScheduleStatus | null>(null)
-  const [runHistory, setRunHistory] = useState<RunHistoryItem[]>([])
+  const [scheduleStatus, setScheduleStatus] = useState<Schedule | null>(null)
+  const [runHistory, setRunHistory] = useState<ExecutionLog[]>([])
   const [scheduleLoading, setScheduleLoading] = useState(false)
   const [emailSettings, setEmailSettings] = useState({
     recipientEmail: '',
@@ -432,14 +417,14 @@ export default function Home() {
 
   const loadScheduleStatus = async () => {
     try {
-      const status = await getScheduleStatus(SCHEDULE_ID)
-      if (status) {
-        setScheduleStatus(status)
+      const statusResult = await getSchedule(SCHEDULE_ID)
+      if (statusResult.success && statusResult.schedule) {
+        setScheduleStatus(statusResult.schedule)
       }
 
-      const history = await getRunHistory(SCHEDULE_ID, 5)
-      if (Array.isArray(history)) {
-        setRunHistory(history)
+      const historyResult = await getScheduleLogs(SCHEDULE_ID, { limit: 5 })
+      if (historyResult.success && Array.isArray(historyResult.executions)) {
+        setRunHistory(historyResult.executions)
       }
     } catch (err) {
       console.error('Failed to load schedule status:', err)
@@ -523,7 +508,7 @@ export default function Home() {
 
     setScheduleLoading(true)
     try {
-      if (scheduleStatus.status === 'active') {
+      if (scheduleStatus.is_active) {
         await pauseSchedule(SCHEDULE_ID)
       } else {
         await resumeSchedule(SCHEDULE_ID)
@@ -539,7 +524,7 @@ export default function Home() {
   const handleRunNow = async () => {
     setScheduleLoading(true)
     try {
-      await runScheduleNow(SCHEDULE_ID)
+      await triggerScheduleNow(SCHEDULE_ID)
       setTimeout(() => {
         loadScheduleStatus()
       }, 2000)
@@ -659,7 +644,7 @@ export default function Home() {
                   <div className="flex items-center gap-2 text-sm">
                     <FaEnvelope className="text-muted-foreground" />
                     <span className="text-muted-foreground">
-                      Next report: {scheduleStatus.next_run_at ? new Date(scheduleStatus.next_run_at).toLocaleString() : 'Not scheduled'}
+                      Next report: {scheduleStatus.next_run_time ? new Date(scheduleStatus.next_run_time).toLocaleString() : 'Not scheduled'}
                     </span>
                   </div>
                 )}
@@ -1532,7 +1517,7 @@ export default function Home() {
                             <div>
                               <p className="text-sm text-muted-foreground mb-1">Status</p>
                               <div className="flex items-center gap-2">
-                                {scheduleStatus.status === 'active' ? (
+                                {scheduleStatus.is_active ? (
                                   <>
                                     <FaCheckCircle className="text-accent" />
                                     <span className="font-semibold text-accent">Active</span>
@@ -1557,13 +1542,13 @@ export default function Home() {
                             <div>
                               <p className="text-sm text-muted-foreground mb-1">Next Run</p>
                               <p className="font-semibold">
-                                {scheduleStatus.next_run_at ? new Date(scheduleStatus.next_run_at).toLocaleString() : 'Not scheduled'}
+                                {scheduleStatus.next_run_time ? new Date(scheduleStatus.next_run_time).toLocaleString() : 'Not scheduled'}
                               </p>
                             </div>
 
                             <div>
                               <p className="text-sm text-muted-foreground mb-1">Schedule ID</p>
-                              <p className="text-xs font-mono">{scheduleStatus.schedule_id}</p>
+                              <p className="text-xs font-mono">{scheduleStatus.id}</p>
                             </div>
                           </div>
 
@@ -1571,12 +1556,12 @@ export default function Home() {
                             <Button
                               onClick={handlePauseResume}
                               disabled={scheduleLoading}
-                              variant={scheduleStatus.status === 'active' ? 'destructive' : 'default'}
+                              variant={scheduleStatus.is_active ? 'destructive' : 'default'}
                               className="gap-2"
                             >
                               {scheduleLoading ? (
                                 <Loader2 className="animate-spin" />
-                              ) : scheduleStatus.status === 'active' ? (
+                              ) : scheduleStatus.is_active ? (
                                 <>
                                   <FaPause />
                                   Pause Schedule
@@ -1612,21 +1597,19 @@ export default function Home() {
                               <div className="space-y-2">
                                 {runHistory.map((run) => (
                                   <div
-                                    key={run.run_id}
+                                    key={run.id}
                                     className="flex items-center justify-between border border-border rounded-lg p-3"
                                   >
                                     <div className="flex items-center gap-3">
-                                      {run.status === 'completed' ? (
+                                      {run.success ? (
                                         <FaCheckCircle className="text-accent" />
-                                      ) : run.status === 'failed' ? (
-                                        <FaTimesCircle className="text-destructive" />
                                       ) : (
-                                        <Loader2 className="animate-spin text-primary" />
+                                        <FaTimesCircle className="text-destructive" />
                                       )}
                                       <div>
-                                        <p className="text-sm font-semibold capitalize">{run.status}</p>
+                                        <p className="text-sm font-semibold capitalize">{run.success ? 'Completed' : 'Failed'}</p>
                                         <p className="text-xs text-muted-foreground">
-                                          {new Date(run.execution_time || run.scheduled_time).toLocaleString()}
+                                          {new Date(run.executed_at).toLocaleString()}
                                         </p>
                                         {run.error_message && (
                                           <p className="text-xs text-destructive mt-1">{run.error_message}</p>
@@ -1634,7 +1617,7 @@ export default function Home() {
                                       </div>
                                     </div>
                                     <Badge variant="outline" className="text-xs">
-                                      {run.run_id.slice(0, 8)}
+                                      {run.id.slice(0, 8)}
                                     </Badge>
                                   </div>
                                 ))}
